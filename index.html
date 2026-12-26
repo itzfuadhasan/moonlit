@@ -20,21 +20,23 @@ input{accent-color:#f4efd2;vertical-align:middle}
 #lyr{position:fixed;right:12px;top:calc(60px + env(safe-area-inset-top,0px));z-index:6;width:min(300px,calc(100vw - 24px));max-height:55vh;overflow:auto;display:none;padding:16px 18px;border-radius:6px;background:#f3e9d2;color:#3b2f22;font-family:Georgia,serif;box-shadow:0 6px 24px rgba(0,0,0,.5);transform:rotate(.6deg)}
 #lyr b{display:block;margin-bottom:10px;font-size:16px;border-bottom:1px solid #b9a98a;padding-bottom:6px}
 #lb{white-space:pre-wrap;line-height:1.7;font-size:15px}
-#sg{position:fixed;left:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:5;font-size:13px}
+#sg{position:fixed;left:10px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;font-size:13px}
 #sg summary{cursor:pointer;background:rgba(20,28,66,.88);border:1px solid #6d7bbd;border-radius:14px;padding:4px 10px;list-style:none;width:max-content}
 #sg summary::-webkit-details-marker{display:none}
 #sl{display:grid;grid-template-columns:repeat(6,28px);gap:4px;margin-top:6px;padding:6px;background:rgba(20,28,66,.88);border-radius:10px}
 #sl .yt{padding:3px 0;font-size:12px;border-radius:8px;text-align:center}
 #sl .yt.on{background:#6d7bbd}
-#pw{position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:4;display:none;width:200px;background:rgba(20,28,66,.88);border-radius:10px;overflow:hidden}
+#pw{position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:4;display:none;width:min(200px,70vw);min-width:140px;max-width:94vw;background:rgba(20,28,66,.88);border-radius:10px;overflow:hidden}
+@media(max-width:600px){#pw{bottom:calc(140px + env(safe-area-inset-bottom,0px))}.bar{gap:8px;font-size:14px}.bar button{padding:6px 11px}.bar input[type=range]{width:90px}#lyr{top:calc(58px + env(safe-area-inset-top,0px))}}
 #pg{height:18px;cursor:grab;touch-action:none;text-align:center;line-height:14px;color:#aab4e6;font-size:14px;letter-spacing:2px;user-select:none}
 #pg:active{cursor:grabbing}
-#player iframe{display:block;width:200px;height:113px;border:0;border-radius:8px}
+#player iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}
+#pr{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;touch-action:none;z-index:2;background:linear-gradient(135deg,transparent 55%,#aab4e6 55%,#aab4e6 63%,transparent 63%,transparent 73%,#aab4e6 73%,#aab4e6 81%,transparent 81%)}
 </style>
 <button id="letter" title="Lyrics" aria-label="Lyrics">&#9993;</button>
 <div id="lyr"><b id="lt"></b><div id="lb"></div><a id="ll" target="_blank" rel="noopener" style="display:none;margin-top:12px;color:#7a4a1f">Lyrics khujo &#8599;</a></div>
-<details id="sg"><summary>&#9835; Songs</summary><div id="sl"><button class="yt" data-id="0o0YjLV4gmU">1</button><button class="yt" data-id="wf-nz-dQkd4">2</button><button class="yt" data-id="1-B5aReiQo8">3</button><button class="yt" data-id="7TY61m6-CGI">4</button><button class="yt" data-id="h5-Kq9k3zeo">5</button><button class="yt" data-id="-pcdVkpsb9c">6</button><button class="yt" data-id="_iktURk0X-A">7</button><button class="yt" data-id="lgTHGZF3BQw">8</button><button class="yt" data-id="tLqtnGLfm4Q">9</button><button class="yt" data-id="Cb6wuzOurPc">10</button><button class="yt" data-id="EFOe3o9grvs">11</button><button class="yt" data-id="FxAG_11PzCk">12</button><button class="yt" data-id="-FP2Cmc7zj4">13</button><button class="yt" data-id="zUqcsv1_0es">14</button><button class="yt" data-id="m6Y8xEfyXTs">15</button><button class="yt" data-id="2-Zo8W1F37k">16</button><button class="yt" data-id="NeXbmEnpSz0">17</button></div></details>
-<div id="pw"><div id="pg">&#8942;&#8942;&#8942;</div><div id="player"></div></div>
+<details id="sg"><summary>&#9835; Songs</summary><div id="sl"><button class="yt" data-id="0o0YjLV4gmU">1</button><button class="yt" data-id="wf-nz-dQkd4">2</button><button class="yt" data-id="1-B5aReiQo8">3</button><button class="yt" data-id="7TY61m6-CGI">4</button><button class="yt" data-id="h5-Kq9k3zeo">5</button><button class="yt" data-id="-pcdVkpsb9c">6</button><button class="yt" data-id="_iktURk0X-A">7</button><button class="yt" data-id="lgTHGZF3BQw">8</button><button class="yt" data-id="tLqtnGLfm4Q">9</button><button class="yt" data-id="Cb6wuzOurPc">10</button><button class="yt" data-id="EFOe3o9grvs">11</button><button class="yt" data-id="FxAG_11PzCk">12</button><button class="yt" data-id="-FP2Cmc7zj4">13</button><button class="yt" data-id="zUqcsv1_0es">14</button><button class="yt" data-id="m6Y8xEfyXTs">15</button><button class="yt" data-id="2-Zo8W1F37k">16</button><button class="yt" data-id="NeXbmEnpSz0">17</button><button class="yt" data-id="udJ7SIrU2J0">18</button><button class="yt" data-id="RTEr_HpBf3o">19</button><button class="yt" data-id="ldWFpeu36K0">20</button><button class="yt" data-id="eDjiMyXvOng">21</button><button class="yt" data-id="r_3zVIyblLQ">22</button><button class="yt" data-id="83pr5QLz6Bc">23</button><button class="yt" data-id="TTkjAOt2i70">24</button><button class="yt" data-id="MfFOkCGE3Gw">25</button><button class="yt" data-id="AB2ACJ22fhY">26</button><button class="yt" data-id="UpD1_F-uVDA">27</button><button class="yt" data-id="5y2P8Y9KN-Y">28</button><button class="yt" data-id="5kZ5o-oM0RI">29</button><button class="yt" data-id="0J0HZrDvbjY">30</button><button class="yt" data-id="q-RP99S_qK0">31</button></div></details>
+<div id="pw"><div id="pg">&#8942;&#8942;&#8942;</div><div id="player"></div><div id="pr"></div></div>
 <div class="bar"><label>Breeze <input id="wind" type="range" min="0" max="100" value="50"></label><label>Time <input id="tod" type="range" min="0" max="100" value="50"></label><button id="rain">Rain</button><button id="snd">Play wind sound</button><label style="cursor:pointer;text-decoration:underline">Use my song<input id="song" type="file" accept="audio/*" hidden></label></div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d'),slider=document.getElementById('wind'),TAU=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a);
@@ -75,7 +77,7 @@ function frame(now){
  phase+=dt*(1.8+wind*3);
  const g=x.createLinearGradient(0,0,0,H);const tod=document.getElementById('tod').value/100,sc=skyCols(tod);g.addColorStop(0,sc[0]);g.addColorStop(.6,sc[1]);g.addColorStop(1,sc[2]);const sa=Math.pow(Math.sin(tod*Math.PI),.8)*(1-.5*(rainOn?1:0));x.fillStyle=g;x.fillRect(0,0,W,H);
  for(const s of stars){x.globalAlpha=sa*(.45+.45*Math.sin(t*1.4+s[3]));dot(s[0]*W,s[1]*H,s[2],'#fff')}x.globalAlpha=1;
- const k=Math.min(H*.9/1122,W*1.02/1402),ox=W/2-690*k,oy=H-1122*k;
+ const por=W<H*.9,k=por?H*.74/1122:Math.min(H*.9/1122,W*1.02/1402),ox=por?W*.3-230*k:W/2-690*k,oy=H-1122*k;
  const m=Math.min(W,H),mr=m*.085,mx=W-Math.max(m*.18,ox+160*k),my=m*.17+(1-Math.sin(tod*Math.PI))*m*.4;
  glow(mx,my,mr*6,'rgba(195,212,255,.34)');dot(mx,my,mr,'#f7f4e4');
  x.save();x.beginPath();x.arc(mx,my,mr,0,TAU);x.clip();
@@ -122,7 +124,7 @@ document.querySelectorAll('.yt').forEach(btn=>btn.onclick=()=>{
  f.src='https://www.youtube.com/embed/'+btn.dataset.id+'?autoplay=1&playsinline=1&enablejsapi=1';
  document.querySelectorAll('.yt').forEach(x=>x.classList.toggle('on',x===btn));f.onload=()=>f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');document.getElementById('pw').style.display='block';document.getElementById('player').replaceChildren(f);document.getElementById('sg').open=false});
 const SONGS={};
-"0o0YjLV4gmU wf-nz-dQkd4 1-B5aReiQo8 7TY61m6-CGI h5-Kq9k3zeo -pcdVkpsb9c _iktURk0X-A lgTHGZF3BQw tLqtnGLfm4Q Cb6wuzOurPc EFOe3o9grvs FxAG_11PzCk -FP2Cmc7zj4 zUqcsv1_0es m6Y8xEfyXTs 2-Zo8W1F37k NeXbmEnpSz0".split(" ").forEach((id,i)=>SONGS[id]={title:"Song "+(i+1),lyrics:""});
+"0o0YjLV4gmU wf-nz-dQkd4 1-B5aReiQo8 7TY61m6-CGI h5-Kq9k3zeo -pcdVkpsb9c _iktURk0X-A lgTHGZF3BQw tLqtnGLfm4Q Cb6wuzOurPc EFOe3o9grvs FxAG_11PzCk -FP2Cmc7zj4 zUqcsv1_0es m6Y8xEfyXTs 2-Zo8W1F37k NeXbmEnpSz0 udJ7SIrU2J0 RTEr_HpBf3o ldWFpeu36K0 eDjiMyXvOng r_3zVIyblLQ 83pr5QLz6Bc TTkjAOt2i70 MfFOkCGE3Gw AB2ACJ22fhY UpD1_F-uVDA 5y2P8Y9KN-Y 5kZ5o-oM0RI 0J0HZrDvbjY q-RP99S_qK0".split(" ").forEach((id,i)=>SONGS[id]={title:"Song "+(i+1),lyrics:""});
 // Gaan-er naam ar lyrics ekhane boshao, jemon: SONGS["0o0YjLV4gmU"]={title:"Gaan-er naam",lyrics:`prothom line\ndwitiyo line`};
 let curSong=null;
 addEventListener('message',e=>{if(!/youtube\.com$/.test(new URL(e.origin).hostname))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
@@ -162,6 +164,12 @@ g.addEventListener('pointerdown',e=>{const r=w.getBoundingClientRect();ox=e.clie
  w.style.left=r.left+'px';w.style.top=r.top+'px';w.style.right='auto';w.style.bottom='auto';
  g.onpointermove=m=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,m.clientX-ox))+'px';w.style.top=Math.max(0,Math.min(innerHeight-w.offsetHeight,m.clientY-oy))+'px'};
  g.onpointerup=()=>{g.onpointermove=null}})})();
+(()=>{const w=document.getElementById('pw'),r=document.getElementById('pr');let x0,w0;
+r.addEventListener('pointerdown',e=>{e.preventDefault();x0=e.clientX;w0=w.offsetWidth;r.setPointerCapture(e.pointerId);
+ const rc=w.getBoundingClientRect();w.style.left=rc.left+'px';w.style.top=rc.top+'px';w.style.right='auto';w.style.bottom='auto';
+ r.onpointermove=m=>{const nw=Math.max(140,Math.min(innerWidth*.94,innerHeight*1.4,w0+m.clientX-x0));w.style.width=nw+'px';
+  const b=w.getBoundingClientRect();if(b.right>innerWidth)w.style.left=Math.max(0,innerWidth-b.width)+'px'};
+ r.onpointerup=()=>{r.onpointermove=null}})})();
 requestAnimationFrame(frame);
 </script>
 </body>
