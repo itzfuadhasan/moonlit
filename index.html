@@ -91,11 +91,13 @@ function frame(now){
   x.restore();
  }
  for(const f of flies){f.x+=(.01+wind*.05)*dt;if(f.x>1)f.x=0;const a=f.x*W,b=f.y*H+Math.sin(t+f.p)*14;glow(a,b,f.r*5,'rgba(255,225,150,.22)');dot(a,b,f.r*.5,'#ffe9ae')}
- stepTime(dt);drawLanterns(dt);if(rainOn)drawRain(dt);
+ stepTime(dt);starT-=dt;if(starT<=0){starT=R(6,15);const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)setTimeout(()=>{if(!document.hidden)shoot.push({x:R(.02,.75)*W,y:R(.02,.35)*H,a:1})},i*R(300,900))}
+ lanternT-=dt;if(lanternT<=0){lanternT=R(5,11);const n=1+Math.floor(Math.random()*3);for(let i=0;i<n&&lanterns.length<16;i++)lanterns.push({x:R(.08,.92)*W,y:H+30+i*R(30,90),v:R(28,48),s:R(11,17),p:R(0,6),a:1})}
+ drawLanterns(dt);if(rainOn)drawRain(dt);
  if(gain){gain.gain.value=on?.04+wind*.22:0;filter.frequency.value=250+wind*600}
  requestAnimationFrame(frame);
 }
-c.addEventListener('pointerdown',e=>{gust=.6;lanterns.push({x:e.clientX,y:e.clientY,v:R(28,48),s:R(11,17),p:R(0,6),a:0});if(Math.random()<.7)return;shoot.push({x:e.clientX,y:Math.min(e.clientY,H*.4),a:1})});
+c.addEventListener('pointerdown',e=>{gust=.6;lanterns.push({x:e.clientX,y:e.clientY,v:R(28,48),s:R(11,17),p:R(0,6),a:0});shoot.push({x:e.clientX,y:Math.min(e.clientY,H*.4),a:1})});
 document.getElementById('snd').onclick=e=>{
  if(!ac){ac=new AudioContext();const n=ac.sampleRate*3,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);let v=0;
   for(let i=0;i<n;i++){v=(v+.02*R(-1,1))/1.02;d[i]=v*3.5}
@@ -115,12 +117,20 @@ function begin(){mc=mc||new AudioContext();mc.resume();out=mc.createGain();out.c
 mb.onclick=()=>{if(playing)return stop();begin();tick();timer=setInterval(tick,1000)};
 
 
-document.querySelectorAll('.yt').forEach(btn=>btn.onclick=()=>{
+function playId(id){
  if(playing)stop();
+ document.querySelectorAll('.yt').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
+ curSong=id;showLyrics();lastAdv=Date.now();
+ const fr=document.querySelector('#player iframe');
+ if(fr&&fr.dataset.ready){fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'loadVideoById',args:[id]}),'*');return}
  const f=document.createElement('iframe');
  f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
- f.src='https://www.youtube.com/embed/'+btn.dataset.id+'?autoplay=1&playsinline=1&enablejsapi=1';
- document.querySelectorAll('.yt').forEach(x=>x.classList.toggle('on',x===btn));f.onload=()=>f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');document.getElementById('pw').style.display='block';document.getElementById('player').replaceChildren(f);document.getElementById('sg').open=false});
+ f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&enablejsapi=1';
+ f.onload=()=>{f.dataset.ready='1';f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')};
+ document.getElementById('pw').style.display='block';document.getElementById('player').replaceChildren(f)}
+let lastAdv=0;
+function playNext(){if(Date.now()-lastAdv<2500)return;const ids=[...document.querySelectorAll('.yt')].map(b=>b.dataset.id);playId(ids[(ids.indexOf(curSong)+1)%ids.length])}
+document.querySelectorAll('.yt').forEach(btn=>btn.onclick=()=>{playId(btn.dataset.id);document.getElementById('sg').open=false});
 let autoT=true,todV=50,todDir=1;const todEl=document.getElementById('tod');
 todEl.addEventListener('input',()=>{todV=+todEl.value});
 document.getElementById('auto').onclick=e=>{autoT=!autoT;e.target.textContent=autoT?'Auto: On':'Auto: Off'};
@@ -131,7 +141,8 @@ const SONGS={};
 "0o0YjLV4gmU wf-nz-dQkd4 1-B5aReiQo8 7TY61m6-CGI h5-Kq9k3zeo -pcdVkpsb9c _iktURk0X-A lgTHGZF3BQw tLqtnGLfm4Q Cb6wuzOurPc EFOe3o9grvs FxAG_11PzCk -FP2Cmc7zj4 zUqcsv1_0es m6Y8xEfyXTs 2-Zo8W1F37k NeXbmEnpSz0 udJ7SIrU2J0 RTEr_HpBf3o ldWFpeu36K0 eDjiMyXvOng r_3zVIyblLQ 83pr5QLz6Bc TTkjAOt2i70 MfFOkCGE3Gw AB2ACJ22fhY UpD1_F-uVDA 5y2P8Y9KN-Y 5kZ5o-oM0RI 0J0HZrDvbjY q-RP99S_qK0".split(" ").forEach((id,i)=>SONGS[id]={title:"Song "+(i+1),lyrics:""});
 // Gaan-er naam ar lyrics ekhane boshao, jemon: SONGS["0o0YjLV4gmU"]={title:"Gaan-er naam",lyrics:`prothom line\ndwitiyo line`};
 let curSong=null;
-addEventListener('message',e=>{if(!/youtube\.com$/.test(new URL(e.origin).hostname))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
+addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch{}if(!/youtube(-nocookie)?\.com$/.test(h))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
+ if(d&&(d.event==='onError'||(d.event==='onStateChange'&&d.info===0)))playNext();
  const t=d&&d.info&&d.info.videoData&&d.info.videoData.title;if(t&&SONGS[curSong]&&SONGS[curSong].title!==t){SONGS[curSong].title=t;const b=document.querySelector('.yt[data-id="'+CSS.escape(curSong)+'"]');if(b)b.title=t;showLyrics()}});
 
 const lyr=document.getElementById('lyr');
@@ -142,7 +153,7 @@ Object.keys(SONGS).forEach(id=>fetch('https://noembed.com/embed?url='+encodeURIC
  if(!d.title)return;SONGS[id].title=d.title;const b=document.querySelector('.yt[data-id="'+CSS.escape(id)+'"]');if(b)b.title=d.title;if(curSong===id)showLyrics()}).catch(()=>{}));
 document.getElementById('letter').onclick=()=>{lyr.style.display=lyr.style.display==='block'?'none':'block';showLyrics()};
 document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{curSong=b.dataset.id;showLyrics()}));
-const lanterns=[];let nextBolt=6,second=false,boltX=0;let rainOn=false,rc,rg,flash=0;const drops=Array.from({length:160},()=>({x:Math.random(),y:Math.random(),v:R(.9,1.6),l:R(10,22)}));
+const lanterns=[];let lanternT=1.5;let starT=3;let nextBolt=6,second=false,boltX=0;let rainOn=false,rc,rg,flash=0;const drops=Array.from({length:160},()=>({x:Math.random(),y:Math.random(),v:R(.9,1.6),l:R(10,22)}));
 const mix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f)),hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const SK=[['#2d2a62','#a0507a','#f59a62'],['#03060f','#111d48','#38376b'],['#1b2556','#6f5c9c','#f4b9a3']];
 function skyCols(p){const a=p<.5?0:1,f=p<.5?p*2:(p-.5)*2;return [0,1,2].map(i=>'rgb('+mix(hx(SK[a][i]),hx(SK[a+1][i]),f)+')')}
