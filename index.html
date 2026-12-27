@@ -37,7 +37,7 @@ input{accent-color:#f4efd2;vertical-align:middle}
 <div id="lyr"><b id="lt"></b><div id="lb"></div><a id="ll" target="_blank" rel="noopener" style="display:none;margin-top:12px;color:#7a4a1f">Lyrics khujo &#8599;</a></div>
 <details id="sg"><summary>&#9835; Songs</summary><div id="sl"><button class="yt" data-id="0o0YjLV4gmU">1</button><button class="yt" data-id="wf-nz-dQkd4">2</button><button class="yt" data-id="1-B5aReiQo8">3</button><button class="yt" data-id="7TY61m6-CGI">4</button><button class="yt" data-id="h5-Kq9k3zeo">5</button><button class="yt" data-id="-pcdVkpsb9c">6</button><button class="yt" data-id="_iktURk0X-A">7</button><button class="yt" data-id="lgTHGZF3BQw">8</button><button class="yt" data-id="tLqtnGLfm4Q">9</button><button class="yt" data-id="Cb6wuzOurPc">10</button><button class="yt" data-id="EFOe3o9grvs">11</button><button class="yt" data-id="FxAG_11PzCk">12</button><button class="yt" data-id="-FP2Cmc7zj4">13</button><button class="yt" data-id="zUqcsv1_0es">14</button><button class="yt" data-id="m6Y8xEfyXTs">15</button><button class="yt" data-id="2-Zo8W1F37k">16</button><button class="yt" data-id="NeXbmEnpSz0">17</button><button class="yt" data-id="udJ7SIrU2J0">18</button><button class="yt" data-id="RTEr_HpBf3o">19</button><button class="yt" data-id="ldWFpeu36K0">20</button><button class="yt" data-id="eDjiMyXvOng">21</button><button class="yt" data-id="r_3zVIyblLQ">22</button><button class="yt" data-id="83pr5QLz6Bc">23</button><button class="yt" data-id="TTkjAOt2i70">24</button><button class="yt" data-id="MfFOkCGE3Gw">25</button><button class="yt" data-id="AB2ACJ22fhY">26</button><button class="yt" data-id="UpD1_F-uVDA">27</button><button class="yt" data-id="5y2P8Y9KN-Y">28</button><button class="yt" data-id="5kZ5o-oM0RI">29</button><button class="yt" data-id="0J0HZrDvbjY">30</button><button class="yt" data-id="q-RP99S_qK0">31</button></div></details>
 <div id="pw"><div id="pg">&#8942;&#8942;&#8942;</div><div id="player"></div><div id="pr"></div></div>
-<div class="bar"><label>Breeze <input id="wind" type="range" min="0" max="100" value="50"></label><label>Time <input id="tod" type="range" min="0" max="100" value="50"></label><button id="rain">Rain</button><button id="snd">Play wind sound</button><label style="cursor:pointer;text-decoration:underline">Use my song<input id="song" type="file" accept="audio/*" hidden></label></div>
+<div class="bar"><label>Breeze <input id="wind" type="range" min="0" max="100" value="50"></label><label>Time <input id="tod" type="range" min="0" max="100" value="50"></label><button id="rain">Rain</button><button id="snd">Play wind sound</button></div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d'),slider=document.getElementById('wind'),TAU=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a);
 let W,H,t=0,phase=0,wind=.5,gust=0,last=0,shoot=[],ac,gain,filter,on=false,ready=false;
@@ -113,9 +113,7 @@ function tick(){const n=mc.currentTime+.05;
 function stop(){clearInterval(timer);if(own){own.stop();own=null}if(out){out.disconnect();out=null}playing=false;mb.textContent='Play music'}
 function begin(){mc=mc||new AudioContext();mc.resume();out=mc.createGain();out.connect(mc.destination);playing=true;mb.textContent='Stop music'}
 mb.onclick=()=>{if(playing)return stop();begin();tick();timer=setInterval(tick,1000)};
-document.getElementById('song').onchange=async e=>{const f=e.target.files[0];if(!f)return;stop();begin();
- try{const b=await mc.decodeAudioData(await f.arrayBuffer());stop();begin();own=mc.createBufferSource();own.buffer=b;own.loop=true;own.connect(out);own.start()}
- catch(err){stop();mb.textContent='Could not play that file'}};
+
 
 document.querySelectorAll('.yt').forEach(btn=>btn.onclick=()=>{
  if(playing)stop();
