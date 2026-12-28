@@ -117,17 +117,20 @@ function begin(){mc=mc||new AudioContext();mc.resume();out=mc.createGain();out.c
 mb.onclick=()=>{if(playing)return stop();begin();tick();timer=setInterval(tick,1000)};
 
 
+let ytp=null,pendId=null;
+function loadYT(){return new Promise(r=>{if(window.YT&&YT.Player)return r();const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';window.onYouTubeIframeAPIReady=r;document.head.appendChild(t)})}
 function playId(id){
  if(playing)stop();
  document.querySelectorAll('.yt').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
- curSong=id;showLyrics();lastAdv=Date.now();
- const fr=document.querySelector('#player iframe');
- if(fr&&fr.dataset.ready){fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'loadVideoById',args:[id]}),'*');return}
- const f=document.createElement('iframe');
- f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
- f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&enablejsapi=1';
- f.onload=()=>{f.dataset.ready='1';f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')};
- document.getElementById('pw').style.display='block';document.getElementById('player').replaceChildren(f)}
+ curSong=id;showLyrics();lastAdv=Date.now();pendId=id;
+ document.getElementById('pw').style.display='block';
+ if(ytp){if(ytp.loadVideoById)ytp.loadVideoById(id);return}
+ ytp={};
+ loadYT().then(()=>{const host=document.createElement('div');document.getElementById('player').replaceChildren(host);
+  ytp=new YT.Player(host,{width:'100%',height:'100%',videoId:pendId,playerVars:{autoplay:1,playsinline:1,rel:0},events:{
+   onReady:e=>e.target.playVideo(),
+   onStateChange:e=>{if(e.data===0)playNext();if(e.data===1){try{const t=e.target.getVideoData().title;if(t&&SONGS[curSong]&&SONGS[curSong].title!==t){SONGS[curSong].title=t;const b=document.querySelector('.yt[data-id="'+CSS.escape(curSong)+'"]');if(b)b.title=t;showLyrics()}}catch{}}},
+   onError:()=>playNext()}})})}
 let lastAdv=0;
 function playNext(){if(Date.now()-lastAdv<2500)return;const ids=[...document.querySelectorAll('.yt')].map(b=>b.dataset.id);playId(ids[(ids.indexOf(curSong)+1)%ids.length])}
 document.querySelectorAll('.yt').forEach(btn=>btn.onclick=()=>{playId(btn.dataset.id);document.getElementById('sg').open=false});
@@ -142,7 +145,6 @@ const SONGS={};
 // Gaan-er naam ar lyrics ekhane boshao, jemon: SONGS["0o0YjLV4gmU"]={title:"Gaan-er naam",lyrics:`prothom line\ndwitiyo line`};
 let curSong=null;
 addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch{}if(!/youtube(-nocookie)?\.com$/.test(h))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
- if(d&&(d.event==='onError'||(d.event==='onStateChange'&&d.info===0)))playNext();
  const t=d&&d.info&&d.info.videoData&&d.info.videoData.title;if(t&&SONGS[curSong]&&SONGS[curSong].title!==t){SONGS[curSong].title=t;const b=document.querySelector('.yt[data-id="'+CSS.escape(curSong)+'"]');if(b)b.title=t;showLyrics()}});
 
 const lyr=document.getElementById('lyr');
